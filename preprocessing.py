@@ -4,7 +4,10 @@ from gensim.parsing.preprocessing import *
 from gensim import corpora
 import gensim
 
-nltk.download('punkt_tab')
+try:
+    nltk.data.find('tokenizers/punkt_tab')
+except LookupError:
+    nltk.download('punkt_tab', quiet=True)
 
 text = '''
 Machine learning is the study of computer algorithms that \
